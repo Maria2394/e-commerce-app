@@ -1,0 +1,34 @@
+import 'dotenv/config';
+
+import express from 'express';
+import usersRoutes from './routes/users.js';
+import cors from "cors";
+import pool from './db.js';
+
+
+const app = express();
+const port = process.env.PORT || 5000;
+
+try {
+    const result = await pool.query('SELECT NOW()');
+    console.log('Database connected:', result.rows[0]);
+} catch (error) {
+    console.error('Database connection failed:', error);
+    process.exit(1);
+}
+
+app.use(express.json());
+app.use(cors());
+
+//Routes
+app.use('/users', usersRoutes)
+
+app.get('/', (req, res, next) =>{
+    res.send('Hello from homepage')
+});
+
+//Error handling
+
+
+//Server running
+app.listen(port, ()=> console.log(`Server running on port: http://localhost:${port}`));
