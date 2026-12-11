@@ -2,6 +2,7 @@ import 'dotenv/config';
 
 import express from 'express';
 import usersRoutes from './routes/users.js';
+import productsRoutes from './routes/products.js';
 import cors from "cors";
 import pool from './db.js';
 
@@ -21,13 +22,15 @@ app.use(express.json());
 app.use(cors());
 
 //Routes
-app.use('/users', usersRoutes)
+app.use('/users', usersRoutes);
+
+app.use('/products', productsRoutes);
 
 app.get('/', (req, res, next) =>{
     res.send('Hello from homepage')
 });
 
-//Error handling
+
 
 
 //Server running
