@@ -1,7 +1,8 @@
 import express from 'express';
-import pool from '../db.js'
+import pool from '../middleware/db.js'
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
+import authenticateToken from '../middleware/authenticateToken.js';
 
 const router = express.Router();
 
@@ -71,7 +72,7 @@ router.post('/login', async (req, res)=>{
         //If user exists and password is correct, assign a JWT
           const token = jwt.sign(
             { userId: existingUser.rows[0].id },
-            process.env.DB_SECRET,
+            process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
 
@@ -86,5 +87,122 @@ router.post('/login', async (req, res)=>{
         })
     }
 })
+//View personal information
+router.get('/me', authenticateToken, async (req, res)=>{
+    try {
+        // Retrieve user ID from verified JWT
+        const userId = req.user.userId;
 
+        // Find user in database
+        const user = await pool.query(
+            `SELECT id, name, email
+             FROM users
+             WHERE id = $1`,
+            [userId]
+        );
+
+        // Check if user exists
+        if (user.rows.length === 0) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        // Return personal information
+        return res.status(200).json({
+            message: 'User information retrieved successfully',
+            user: user.rows[0]
+        });
+
+    } catch (err) {
+        return res.status(500).json({
+            message: err.message
+        });
+    }
+});
+//Change email
+router.patch('/me/email', authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.userId;
+        const { email } = req.body;
+
+        if (!email) {
+            return res.status(400).json({
+                message: 'Please provide a new email address'
+            });
+        }
+
+        const updatedUser = await pool.query(
+            `UPDATE users
+             SET email = $1
+             WHERE id = $2
+             RETURNING id, name, email`,
+            [email, userId]
+        );
+
+        if (updatedUser.rows.length === 0) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Email updated successfully',
+            user: updatedUser.rows[0]
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        if (error.code === '23505') {
+            return res.status(409).json({
+                message: 'This email address is already in use'
+            });
+        }
+
+        return res.status(500).json({
+            message: 'Something went wrong'
+        });
+    }
+});
+
+//Change name
+router.patch('/me/name', authenticateToken, async (req, res) => {
+    try {
+        const userId = req.user.userId;
+        const { name } = req.body;
+
+        if (!name) {
+            return res.status(400).json({
+                message: 'Please provide a new name'
+            });
+        }
+
+        const updatedUser = await pool.query(
+            `UPDATE users
+             SET name = $1
+             WHERE id = $2
+             RETURNING id, name, email`,
+            [name, userId]
+        );
+
+        if (updatedUser.rows.length === 0) {
+            return res.status(404).json({
+                message: 'User not found'
+            });
+        }
+
+        return res.status(200).json({
+            message: 'Name updated successfully',
+            user: updatedUser.rows[0]
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: 'Something went wrong'
+        });
+    }
+});
 export default router;

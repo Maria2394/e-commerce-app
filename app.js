@@ -4,7 +4,7 @@ import express from 'express';
 import usersRoutes from './routes/users.js';
 import productsRoutes from './routes/products.js';
 import cors from "cors";
-import pool from './db.js';
+import pool from './middleware/db.js';
 
 
 const app = express();
