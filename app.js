@@ -3,6 +3,7 @@ import 'dotenv/config';
 import express from 'express';
 import usersRoutes from './routes/users.js';
 import productsRoutes from './routes/products.js';
+import cartRoutes from './routes/cart.js';
 import cors from "cors";
 import pool from './middleware/db.js';
 
@@ -25,6 +26,8 @@ app.use(cors());
 app.use('/users', usersRoutes);
 
 app.use('/products', productsRoutes);
+
+app.use('/cart', cartRoutes);
 
 app.get('/', (req, res, next) =>{
     res.send('Hello from homepage')

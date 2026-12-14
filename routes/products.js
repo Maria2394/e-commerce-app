@@ -2,6 +2,7 @@ import express from 'express';
 import pool from '../middleware/db.js';
 
 const router = express.Router();
+
 //See all products
 router.get('/', async (req, res)=>{
      try {
