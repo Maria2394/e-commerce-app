@@ -8,6 +8,48 @@ const router = express.Router();
 
 //All routes start with /users
 
+/**
+ * @openapi
+ * /users/userRegistration:
+ *   post:
+ *     summary: Register a new user
+ *     description: Creates a new user account and securely hashes their password.
+ *     tags:
+ *       - Users
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *               - email
+ *               - username
+ *               - password
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: John Smith
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: john@example.com
+ *               username:
+ *                 type: string
+ *                 example: johnsmith
+ *               password:
+ *                 type: string
+ *                 format: password
+ *                 example: Password123!
+ *     responses:
+ *       201:
+ *         description: User registered successfully
+ *       404:
+ *         description: Email already registered
+ *       500:
+ *         description: Internal server error
+ */
 router.post('/userRegistration', async (req, res)=>{
    try {
     const {name, email, username, password} = req.body;
@@ -41,6 +83,53 @@ router.post('/userRegistration', async (req, res)=>{
    }
 });
 
+/**
+ * @openapi
+ * /users/login:
+ *   post:
+ *     summary: Login user
+ *     description: Authenticates a user and returns a JWT token.
+ *     tags:
+ *       - Users
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *               - password
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: john@example.com
+ *               password:
+ *                 type: string
+ *                 format: password
+ *                 example: Password123!
+ *     responses:
+ *       200:
+ *         description: Login successful
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Login successful
+ *                 token:
+ *                   type: string
+ *                   example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *       401:
+ *         description: Incorrect password
+ *       404:
+ *         description: Email not registered
+ *       500:
+ *         description: Internal server error
+ */
 router.post('/login', async (req, res)=>{
     try{
         //Get email and password from request body
@@ -87,7 +176,47 @@ router.post('/login', async (req, res)=>{
         })
     }
 })
-//View personal information
+
+/**
+ * @openapi
+ * /users/me:
+ *   get:
+ *     summary: View personal information
+ *     description: Retrieves the authenticated user's personal information.
+ *     tags:
+ *       - Users
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: User information retrieved successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: User information retrieved successfully
+ *                 user:
+ *                   type: object
+ *                   properties:
+ *                     id:
+ *                       type: integer
+ *                       example: 1
+ *                     name:
+ *                       type: string
+ *                       example: John Smith
+ *                     email:
+ *                       type: string
+ *                       example: john@example.com
+ *       401:
+ *         description: Authentication required
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Internal server error
+ */
 router.get('/me', authenticateToken, async (req, res)=>{
     try {
         // Retrieve user ID from verified JWT
@@ -120,6 +249,44 @@ router.get('/me', authenticateToken, async (req, res)=>{
         });
     }
 });
+
+/**
+ * @openapi
+ * /users/me/email:
+ *   patch:
+ *     summary: Change email address
+ *     description: Updates the authenticated user's email address.
+ *     tags:
+ *       - Users
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - email
+ *             properties:
+ *               email:
+ *                 type: string
+ *                 format: email
+ *                 example: newemail@example.com
+ *     responses:
+ *       200:
+ *         description: Email updated successfully
+ *       400:
+ *         description: New email address not provided
+ *       401:
+ *         description: Authentication required
+ *       404:
+ *         description: User not found
+ *       409:
+ *         description: Email address already in use
+ *       500:
+ *         description: Internal server error
+ */
 //Change email
 router.patch('/me/email', authenticateToken, async (req, res) => {
     try {
@@ -166,6 +333,40 @@ router.patch('/me/email', authenticateToken, async (req, res) => {
     }
 });
 
+/**
+ * @openapi
+ * /users/me/name:
+ *   patch:
+ *     summary: Change user's name
+ *     description: Updates the authenticated user's name.
+ *     tags:
+ *       - Users
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required:
+ *               - name
+ *             properties:
+ *               name:
+ *                 type: string
+ *                 example: John Smith
+ *     responses:
+ *       200:
+ *         description: Name updated successfully
+ *       400:
+ *         description: New name not provided
+ *       401:
+ *         description: Authentication required
+ *       404:
+ *         description: User not found
+ *       500:
+ *         description: Internal server error
+ */
 //Change name
 router.patch('/me/name', authenticateToken, async (req, res) => {
     try {

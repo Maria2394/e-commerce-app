@@ -1,6 +1,8 @@
 import 'dotenv/config';
 
 import express from 'express';
+import swaggerUI from 'swagger-ui-express';
+import swaggerSpec from './swagger.js';
 import usersRoutes from './routes/users.js';
 import productsRoutes from './routes/products.js';
 import cartsRoutes from './routes/carts.js';
@@ -23,6 +25,7 @@ try {
 
 app.use(express.json());
 app.use(cors());
+app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
 //Routes
 app.use('/users', usersRoutes);
