@@ -4,10 +4,10 @@ import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import Products from './components/products/products.js';
-import User from './components/users/users.js';
-import Orders from './components/orders/orders.js';
-import Registration from './components/registration/registration.js';
+import Products from './components/products/products.jsx';
+import User from './components/users/users.jsx';
+import Orders from './components/orders/orders.jsx';
+import Registration from './components/registration/registration.jsx';
 
 const router = createBrowserRouter([
   {
