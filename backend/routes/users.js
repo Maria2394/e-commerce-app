@@ -3,10 +3,183 @@ import pool from '../middleware/db.js'
 import bcrypt from 'bcrypt';
 import jwt from 'jsonwebtoken';
 import authenticateToken from '../middleware/authenticateToken.js';
+import passport from '../config/passport.js';
 
 const router = express.Router();
 
 //All routes start with /users
+
+/**
+ * @openapi
+ * /users/auth/google:
+ *   get:
+ *     summary: Login with Google
+ *     description: Redirects the user to Google to authenticate.
+ *     tags:
+ *       - Authentication
+ *     responses:
+ *       302:
+ *         description: Redirect to Google authentication.
+ *       500:
+ *         description: Authentication configuration error.
+ */
+router.get(
+    '/auth/google',
+    passport.authenticate('google', {
+        scope: ['profile', 'email']
+    })
+);
+
+/**
+ * @openapi
+ * /users/auth/google/callback:
+ *   get:
+ *     summary: Google authentication callback
+ *     description: Handles Google's OAuth response and returns a JWT after successful authentication.
+ *     tags:
+ *       - Authentication
+ *     parameters:
+ *       - in: query
+ *         name: code
+ *         schema:
+ *           type: string
+ *         description: OAuth authorization code.
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: OAuth state parameter.
+ *     responses:
+ *       200:
+ *         description: Google login successful.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Google login successful
+ *                 token:
+ *                   type: string
+ *                   example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *       302:
+ *         description: Authentication failed; redirects to login.
+ *       500:
+ *         description: Internal server error.
+ */
+router.get(
+    '/auth/google/callback',
+    passport.authenticate('google', {
+        session: false,
+        failureRedirect: 'http://localhost:5173/login'
+    }),
+    (req, res) => {
+        try {
+            const token = jwt.sign(
+                { userId: req.user.id },
+                process.env.JWT_SECRET,
+                { expiresIn: '1h' }
+            );
+
+            return res.status(200).json({
+                message: 'Google login successful',
+                token
+            });
+        } catch (error) {
+            console.error(error);
+            return res.status(500).json({
+                message: 'Internal server error'
+            });
+        }
+    }
+);
+
+/**
+ * @openapi
+ * /users/auth/facebook:
+ *   get:
+ *     summary: Login with Facebook
+ *     description: Redirects the user to Facebook to authenticate.
+ *     tags:
+ *       - Authentication
+ *     responses:
+ *       302:
+ *         description: Redirect to Facebook authentication.
+ *       500:
+ *         description: Authentication configuration error.
+ */
+router.get(
+    '/auth/facebook',
+    passport.authenticate('facebook', {
+        scope: ['email']
+    })
+);
+
+/**
+ * @openapi
+ * /users/auth/facebook/callback:
+ *   get:
+ *     summary: Facebook authentication callback
+ *     description: Handles Facebook's OAuth response and returns a JWT after successful authentication.
+ *     tags:
+ *       - Authentication
+ *     parameters:
+ *       - in: query
+ *         name: code
+ *         schema:
+ *           type: string
+ *         description: OAuth authorization code.
+ *       - in: query
+ *         name: state
+ *         schema:
+ *           type: string
+ *         description: OAuth state parameter.
+ *     responses:
+ *       200:
+ *         description: Facebook login successful.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: object
+ *               properties:
+ *                 message:
+ *                   type: string
+ *                   example: Facebook login successful
+ *                 token:
+ *                   type: string
+ *                   example: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+ *       302:
+ *         description: Authentication failed; redirects to login.
+ *       500:
+ *         description: Internal server error.
+ */
+router.get(
+    '/auth/facebook/callback',
+    passport.authenticate('facebook', {
+        session: false,
+        failureRedirect: 'http://localhost:5173/login'
+    }),
+    (req, res) => {
+        try {
+            const token = jwt.sign(
+                { userId: req.user.id },
+                process.env.JWT_SECRET,
+                { expiresIn: '1h' }
+            );
+
+            return res.status(200).json({
+                message: 'Facebook login successful',
+                token
+            });
+        } catch (error) {
+            console.error(error);
+            return res.status(500).json({
+                message: 'Internal server error'
+            });
+        }
+    }
+);
 
 /**
  * @openapi
