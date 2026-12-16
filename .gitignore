@@ -1,22 +1,13 @@
-
 # Dependencies
 node_modules/
 
-# Environment variables and secrets
+# Environment variables
 .env
-.env.*
+.env.local
 
-# Allow example environment file
-!.env.example
+# Build files
+build/
+dist/
 
 # Logs
-logs/
-*.log
 npm-debug.log*
-
-# Operating system files
-.DS_Store
-Thumbs.db
-
-# IDE settings
-.vscode/
