@@ -34,10 +34,7 @@ const router = express.Router();
  *               email:
  *                 type: string
  *                 format: email
- *                 example: john@example.com
- *               username:
- *                 type: string
- *                 example: johnsmith
+ *                 example: john@example.com *               
  *               password:
  *                 type: string
  *                 format: password
@@ -52,7 +49,7 @@ const router = express.Router();
  */
 router.post('/userRegistration', async (req, res)=>{
    try {
-    const {name, email, username, password} = req.body;
+    const {name, email, password} = req.body;
 
     //Check if email already exists
     const existingUser = await pool.query(
@@ -61,17 +58,27 @@ router.post('/userRegistration', async (req, res)=>{
         );
 
          if (existingUser.rows.length > 0) {
-            return res.status(404).json({
+            return res.status(409).json({
                 message: 'Email already registered'
             })
           } else{
             //To make sure the passwords are hashed when stored in the API
             const hashedPassword = await bcrypt.hash(password, 12);
             const newUser = await pool.query(
-                'INSERT INTO users (name, email, username, password) VALUES ($1, $2, $3, $4) RETURNING id, email',
-            [name, email, username, hashedPassword]
+                'INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING id, email',
+            [name, email, hashedPassword]
             )
-            return res.status(201).json({message: 'Registered successfully'})
+            //Generate JWT token to login automatically after registering
+            const token = jwt.sign(
+            { userId: newUser.rows[0].id },
+            process.env.JWT_SECRET,
+            { expiresIn: '1h' }
+        );
+            return res.status(201).json({
+            message: 'Registered successfully',
+            token: token,
+            user: newUser.rows[0]
+        });
         };
     
         
