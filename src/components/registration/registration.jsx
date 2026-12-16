@@ -1,9 +1,9 @@
 import React, {useState} from 'react';
 import './registration.css';
-import { Link } from 'react-router-dom';
 import EmailIcon from '@mui/icons-material/Email';
 import PasswordIcon from '@mui/icons-material/Password';
 import PersonIcon from '@mui/icons-material/Person';
+import { useNavigate } from 'react-router-dom';
 
 const Register= ()=>{
     const [formData, setFormData] = useState({
@@ -15,6 +15,8 @@ const Register= ()=>{
     const [message, setMessage] = useState("");
     
     const [action, setAction] = useState("Register");
+
+    const navigate = useNavigate();
 
     const handleRegisterClick = () => {
     setAction("Register");
@@ -33,9 +35,19 @@ const Register= ()=>{
 
     const handleSubmit = async () => {
     try {
+        //Check if the form is empty
+         if (!formData.email || !formData.password) {
+            setMessage("Please enter your email and password");
+            return;
+        }
+
+        if (action === "Register" && !formData.name) {
+            setMessage("Please enter your name");
+            return;
+        }
         const endpoint = action === "Register"
-            ? "http://localhost:5000/api/auth/register"
-            : "http://localhost:5000/api/auth/login";
+            ? "http://localhost:5000/users//userRegistration"
+            : "http://localhost:5000/users/login";
 
         const response = await fetch(endpoint, {
             method: "POST",
@@ -58,7 +70,12 @@ const Register= ()=>{
             throw new Error(data.message || "Something went wrong");
         }
 
-        setMessage(data.message || "Success!");
+        if (data.token) {
+        localStorage.setItem("token", data.token);
+
+        navigate('/home');
+    }
+    setMessage(data.message || "Success!");
 
     } catch (error) {
         setMessage(error.message);
@@ -79,6 +96,7 @@ const Register= ()=>{
                     placeholder="Name"
                     value={formData.name}
                     onChange={handleChange}
+                    password
                  />
             </div>}
             
@@ -92,10 +110,11 @@ const Register= ()=>{
                     name="email"
                     placeholder="Email"
                     value={formData.email}
-                    OnChange={handleChange} 
+                    onChange={handleChange}
+                    password 
                 />
             </div>
-        </div>
+        </div>               
             <div className="inputs">
                 <div className="input">
                     <PasswordIcon className="PasswordIcon" />
@@ -105,6 +124,7 @@ const Register= ()=>{
                         placeholder="Password"
                         value={formData.password} 
                         onChange={handleChange}
+                        password
                     />
                 </div>
         </div>
