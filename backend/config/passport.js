@@ -1,7 +1,7 @@
 import passport from 'passport';
 import { Strategy as GoogleStrategy } from 'passport-google-oauth20';
 import { Strategy as FacebookStrategy } from 'passport-facebook';
-import pool from '../db.js';
+import pool from '../middleware/db.js';
 
 async function findOrCreateSocialUser(provider, providerUserId, name, email) {
     // Has this provider account logged in before?
