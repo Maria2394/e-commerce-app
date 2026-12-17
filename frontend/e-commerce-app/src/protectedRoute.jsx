@@ -2,6 +2,8 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
 
+
+
 const ProtectedRoute = () => {
     const [isAuthenticated, setIsAuthenticated] = useState(null);
 
