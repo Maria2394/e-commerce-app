@@ -91,7 +91,21 @@ const Register= ()=>{
      <div className="container">
         <div className="header">
             <div className="text">{action}</div>
-            
+        <div className="toggle">
+            <button
+            className={action === "Register" ? "submit" : "submit gray"}
+            onClick={handleRegisterClick}
+        >
+            Register
+        </button>
+
+        <button
+            className={action === "Login" ? "submit" : "submit gray"}
+            onClick={handleLoginClick}
+        >
+            Login
+        </button>
+    </div>
         </div>
         <div className="inputs">
             {action==="Login"?<div></div>:<div className="input">
@@ -136,20 +150,7 @@ const Register= ()=>{
         </div>
            <div className="submit-container">
 
-    <button
-        className={action === "Register" ? "submit" : "submit gray"}
-        onClick={handleRegisterClick}
-    >
-        Register
-    </button>
-
-    <button
-        className={action === "Login" ? "submit" : "submit gray"}
-        onClick={handleLoginClick}
-    >
-        Login
-    </button>
-
+    
 </div>
 
 <button className="submit" onClick={handleSubmit}>

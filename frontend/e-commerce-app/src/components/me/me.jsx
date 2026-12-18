@@ -13,10 +13,10 @@ const Me = () => {
         const fetchUser = async () => {
             const token = localStorage.getItem('token');
 
-            if (!token) {
+           /* if (!token) {
                 navigate('/');
                 return;
-            }
+            }*/
 
             try {
                 const response = await fetch(
@@ -31,11 +31,11 @@ const Me = () => {
 
                 const data = await response.json();
 
-                if (!response.ok) {
+                /*if (!response.ok) {
                     localStorage.removeItem('token');
                     navigate('/');
                     return;
-                }
+                }*/
 
                 // Supports either { user: {...} } or a direct user object
                 setUser(data.user || data);
@@ -91,3 +91,5 @@ const Me = () => {
 };
 
 export default Me;
+
+

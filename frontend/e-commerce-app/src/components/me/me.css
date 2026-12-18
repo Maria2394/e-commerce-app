@@ -1,0 +1,13 @@
+.account-container{
+    color: #65493E;
+    
+}
+button{
+  background: #AB9387;
+  color: white;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 5px 5px #7E5C4E;
+}

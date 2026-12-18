@@ -3,11 +3,38 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import Products from './components/products/products.jsx';
+import User from './components/users/users.jsx';
+import Orders from './components/orders/orders.jsx';
+import Registration from './components/registration/registration.jsx';
+
+const router = createBrowserRouter([
+  {
+  path: '/',
+  element: <App />,
+  },
+  {
+    path: '/products',
+    element: <Products />
+  },
+  {
+    path: '/register',
+    element: <Registration />
+  },
+  {
+    path: '/user/:id',
+    element: <User />
+  },
+  {
+    path: '/orders',
+    element: <Orders />
+  }]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    <RouterProvider router={router} />
   </React.StrictMode>
 );
 

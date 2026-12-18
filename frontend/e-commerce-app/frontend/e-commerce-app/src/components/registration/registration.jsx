@@ -26,6 +26,11 @@ const Register= ()=>{
         setAction("Login");
     };
     
+    const handleLogout = () => {
+    localStorage.removeItem("token");
+    navigate('/');
+};
+
     const handleChange = (e) => {
     setFormData({
         ...formData,
@@ -46,7 +51,7 @@ const Register= ()=>{
             return;
         }
         const endpoint = action === "Register"
-            ? "http://localhost:5000/users//userRegistration"
+            ? "http://localhost:5000/users/userRegistration"
             : "http://localhost:5000/users/login";
 
         const response = await fetch(endpoint, {
@@ -73,7 +78,7 @@ const Register= ()=>{
         if (data.token) {
         localStorage.setItem("token", data.token);
 
-        navigate('/home');
+        navigate('/homePage');
     }
     setMessage(data.message || "Success!");
 
@@ -81,6 +86,7 @@ const Register= ()=>{
         setMessage(error.message);
     }
 };
+
     return (
      <div className="container">
         <div className="header">
@@ -96,7 +102,7 @@ const Register= ()=>{
                     placeholder="Name"
                     value={formData.name}
                     onChange={handleChange}
-                    password
+                    
                  />
             </div>}
             
@@ -111,7 +117,7 @@ const Register= ()=>{
                     placeholder="Email"
                     value={formData.email}
                     onChange={handleChange}
-                    password 
+                     
                 />
             </div>
         </div>               
@@ -124,7 +130,7 @@ const Register= ()=>{
                         placeholder="Password"
                         value={formData.password} 
                         onChange={handleChange}
-                        password
+                       
                     />
                 </div>
         </div>

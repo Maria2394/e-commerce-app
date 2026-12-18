@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Mulish:wght@200..1000&display=swap');
 *{
-    background: #DAE6FC;
+    background: #f2dfc7;
+    font-family: "Mulish", sans-serif;
 }

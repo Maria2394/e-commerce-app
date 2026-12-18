@@ -17,7 +17,7 @@
 }
 
 .text{
-    color: #0A369D;
+    color: #7E5C4E;
     font-size: 48px;
     font-weight: 700;
 }
@@ -55,7 +55,7 @@
 .PersonIcon,
 .EmailIcon,
 .PasswordIcon {
-    color: #0A369D;
+    color: #7E5C4E;
     font-size: 28px;
     flex-shrink: 0;
 }
@@ -63,29 +63,29 @@
 .forgot-password{
     padding-left: 62px;
     margin-top: 27px;
-    color: #558CF1;
+    color: #AB9387;
     font-size: 18px;
 }
 
  .forgot-password span{
-    color: #0A369D;
+    color: #7E5C4E;
     cursor: pointer;
  }
 
- .submit-container{
+ .toggle{
     display: flex;
     gap: 30px;
-    margin: 60px auto;
+    margin: 10px auto;
  }
-
  .submit{
     display: flex;
     justify-content: center;
     align-items: center;
     width: 220px;
     height: 59px;
+    margin: 30px auto;
     color: white;
-    background: #0A369D;
+    background: #7E5C4E;
     border-radius: 50px;
     font-size: 19px;
     font-weight: 700;
@@ -93,6 +93,6 @@
  }
 
  .gray{
-    background: #AEC7D6;
-    color: #4472CA;
+    background: #C4B3AB;
+    color: #7E5C4E;
  }
