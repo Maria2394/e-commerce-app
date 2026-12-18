@@ -49,7 +49,14 @@ function Products() {
 
   return (
     <div className="products-page">
-
+      <div className="profile-container">
+          <Link to="/users/me" className="profile-button">Profile</Link>
+       </div>
+      <div className="basket-container">
+          <Link to="/cart" className="basket-button">Basket</Link>
+      </div>
+      
+      
       <header className="bakery-header">
         <h1>Our Little Bakery</h1>
         <p>Freshly baked with love, every single day.</p>

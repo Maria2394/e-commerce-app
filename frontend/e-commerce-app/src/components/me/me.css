@@ -11,3 +11,28 @@ button{
   cursor: pointer;
   box-shadow: 5px 5px #7E5C4E;
 }
+.basket-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.basket-button {
+  display: inline-block;
+  background: #AB9387;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+   box-shadow: 5px 5px #7E5C4E;
+ 
+}
+
+.basket-button:hover {
+  background-color: #795b4b;
+  box-shadow: none;
+  
+}

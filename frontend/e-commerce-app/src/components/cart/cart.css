@@ -1,0 +1,29 @@
+h1,
+.cart-item-info{
+    color:#4b3025
+}
+.continue-container {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.continue-button {
+  display: inline-block;
+  background: #AB9387;
+  color: #ffffff;
+  padding: 10px 22px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 5px 5px #4b3025;
+ 
+}
+
+.continue-button:hover {
+  background-color: #7E5C4E;
+  box-shadow: none;
+  
+}

@@ -3,6 +3,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { getProductById } from '../services/productServices';
 import './productDetails.css';
+import { useCart } from '../../context/cartContext.jsx';
+
 
 function ProductDetails() {
   const { id } = useParams();
@@ -10,7 +12,7 @@ function ProductDetails() {
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-
+  const { addToCart } = useCart();
   useEffect(() => {
     setLoading(true);
     setError('');
@@ -42,11 +44,16 @@ function ProductDetails() {
   }
 
   return (
-    <div className="product-details-page">
-
-      <Link to="/products" className="back-link">
-        ← Back to products
-      </Link>
+        <div className="product-details-page">
+          <div className="profile-container">
+          <Link to="/users/me" className="profile-button">Profile</Link>
+       </div>
+           <div className="basket-container">
+              <Link to="/cart" className="basket-button">Basket</Link>
+            </div>
+              <Link to="/products" className="back-link">
+                 ← Back to products
+              </Link>
 
       <div className="product-details-container">
 
@@ -77,7 +84,9 @@ function ProductDetails() {
             <strong>Allergens:</strong> {product.allergens}
           </p>
 
-          <button type="button">
+          <button 
+          type="button"
+          onClick={()=> addToCart(product)}>
             Add to basket
           </button>
 

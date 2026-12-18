@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './me.css';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 const Me = () => {
     const [user, setUser] = useState(null);
@@ -69,6 +69,9 @@ const Me = () => {
 
     return (
         <div className="account-container">
+            <div className="basket-container">
+                <Link to="/cart" className="basket-button">Basket</Link>
+            </div>
             <h1>My Account</h1>
 
             <div className="account-details">
