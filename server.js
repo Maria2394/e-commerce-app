@@ -9,7 +9,6 @@ import usersRoutes from './backend/routes/users.js';
 import authRoutes from './backend/routes/auth.js';
 import productsRoutes from './backend/routes/products.js';
 import cartsRoutes from './backend/routes/carts.js';
-import checkoutsRoutes from './backend/routes/checkouts.js';
 import ordersRoutes from './backend/routes/orders.js';
 
 import cors from 'cors';
@@ -63,8 +62,8 @@ app.use('/users', usersRoutes);
 app.use('/users', authRoutes);
 app.use('/products', productsRoutes);
 app.use('/carts', cartsRoutes);
-app.use('/checkouts', checkoutsRoutes);
 app.use('/orders', ordersRoutes);
+
 
 // Homepage
 app.get('/', (req, res) => {

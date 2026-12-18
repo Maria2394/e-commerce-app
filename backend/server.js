@@ -1,20 +1,24 @@
+
 import 'dotenv/config';
 
 import express from 'express';
 import swaggerUI from 'swagger-ui-express';
 import swaggerSpec from './swagger.js';
+
 import usersRoutes from './routes/users.js';
 import productsRoutes from './routes/products.js';
 import cartsRoutes from './routes/carts.js';
-import checkoutsRoutes from './routes/checkouts.js';
 import ordersRoutes from './routes/orders.js';
-import cors from "cors";
-import pool from './middleware/db.js';
 
+import cors from 'cors';
+import pool from './middleware/db.js';
+import session from 'express-session';
+import passport from './config/passport.js';
 
 const app = express();
 const port = process.env.PORT || 5000;
 
+// Check database connection
 try {
     const result = await pool.query('SELECT NOW()');
     console.log('Database connected:', result.rows[0]);
@@ -23,27 +27,48 @@ try {
     process.exit(1);
 }
 
+// Middleware
 app.use(express.json());
-app.use(cors());
+
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+}));
+
+// Session configuration for Passport OAuth
+app.use(
+    session({
+        secret: process.env.SESSION_SECRET,
+        resave: false,
+        saveUninitialized: false,
+        cookie: {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === 'production',
+            sameSite: 'lax',
+            maxAge: 5 * 60 * 1000
+        }
+    })
+);
+
+// Initialize Passport
+app.use(passport.initialize());
+
+// Swagger documentation
 app.use('/api-docs', swaggerUI.serve, swaggerUI.setup(swaggerSpec));
 
-//Routes
+// Routes
 app.use('/users', usersRoutes);
-
 app.use('/products', productsRoutes);
-
 app.use('/carts', cartsRoutes);
+app.use('/orders', ordersRoutes);
 
-app.use('/checkouts', checkoutsRoutes);
 
-app.use('/oders', ordersRoutes);
-
-app.get('/', (req, res, next) =>{
-    res.send('Hello from homepage')
+// Homepage
+app.get('/', (req, res) => {
+    res.send('Hello from homepage');
 });
 
-
-
-
-//Server running
-app.listen(port, ()=> console.log(`Server running on port: http://localhost:${port}`));
+// Start server
+app.listen(port, () => {
+    console.log(`Server running on: http://localhost:${port}`);
+});
