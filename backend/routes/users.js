@@ -586,4 +586,21 @@ router.patch('/me/name', authenticateToken, async (req, res) => {
         });
     }
 });
+/**
+ * @openapi
+ * /users/logout:
+ *   post:
+ *     summary: Logout user
+ *     description: Logs out the user by removing their authentication token on the client.
+ *     tags:
+ *       - Users
+ *     responses:
+ *       200:
+ *         description: Successfully logged out.
+ */
+router.post('/logout', (req, res) => {
+    return res.status(200).json({
+        message: 'Successfully logged out'
+    });
+});
 export default router;
